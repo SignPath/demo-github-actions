@@ -23,4 +23,4 @@ $asset = ($releases | Select-Object -First 1).assets | ? { $_.name -eq "cycloned
 Invoke-WebRequest -Uri ($asset.browser_download_url) -OutFile "verification/cyclonedx-cli.exe"
 
 # Actual verification
-& ./verification/cyclonedx-cli.exe verify all ./_BuildResult-signed/bom.xml --key-file ./verification/public_key.pem 
+& ./verification/cyclonedx-cli.exe verify all ./_BuildResult-signed/bom.json --key-file ./verification/public_key.pem 

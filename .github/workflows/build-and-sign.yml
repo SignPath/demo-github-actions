@@ -33,7 +33,7 @@ jobs:
         if-no-files-found: error
         path: |
           .\_BuildResult-unsigned\DemoExample.msi
-          .\_BuildResult-unsigned\bom.xml
+          .\_BuildResult-unsigned\bom.json
 
     - name: sign
       uses: signpath/github-action-submit-signing-request@v3

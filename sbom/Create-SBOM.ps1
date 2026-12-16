@@ -32,7 +32,7 @@ $npmBomPath = Join-Path $tempPath "npm.bom.xml"
 
 # 3.a make sure the package is installed
 Push-Location (Join-Path $PSScriptRoot ".." "src")
-npm install --omit=optional
+npm install
 Fail-On-Error "npm install"
 Pop-Location
 
@@ -51,5 +51,5 @@ if (-Not (Test-Path $cycloneDxCliToolPath)) {
 
 # 4.b merge both SBOMs into a final one
 $nugetBomPath = Join-Path $tempPath "nuget.bom.xml"
-$finalBomPath = Join-Path $PSScriptRoot ".." "_BuildResult-unsigned" "bom.xml"
+$finalBomPath = Join-Path $PSScriptRoot ".." "_BuildResult-unsigned" "bom.json"
 & "${cycloneDxCliToolPath}" merge --input-files "${npmBomPath}" "${nugetBomPath}" --output-format "json" --output-file "${finalBomPath}" --group "com.SignPath.demos" --name "SignPath Demo Application" --version "1.0.0"
