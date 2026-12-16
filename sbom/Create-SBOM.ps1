@@ -24,11 +24,11 @@ dotnet tool install cyclonedx --tool-path $tempPath
 
 # 2.b create nuget bom
 $cyclonDxToolPath = Join-Path $tempPath "dotnet-CycloneDX.exe"
-& "${cyclonDxToolPath}" --output "${tempPath}" --filename "nuget.bom.xml" --exclude-dev src\DemoExample.csproj
+& "${cyclonDxToolPath}" --output "${tempPath}" --output-format Json --filename "nuget.bom.json" --exclude-dev src\DemoExample.csproj
 
 # 3 Create NPM SBOM
 $packageJsonPath = Join-Path $PSScriptRoot ".." "src" "package.json"
-$npmBomPath = Join-Path $tempPath "npm.bom.xml"
+$npmBomPath = Join-Path $tempPath "npm.bom.json"
 
 # 3.a make sure the package is installed
 Push-Location (Join-Path $PSScriptRoot ".." "src")
@@ -37,7 +37,7 @@ Fail-On-Error "npm install"
 Pop-Location
 
 # 3.b. create actual NPM SBOM
-npx --yes "@cyclonedx/cyclonedx-npm" "${packageJsonPath}" --omit dev --output-format XML --output-file "${npmBomPath}"
+npx --yes "@cyclonedx/cyclonedx-npm" "${packageJsonPath}" --omit dev --output-format json --output-file "${npmBomPath}"
 Fail-On-Error "cyclonedx-npm"
 
 # 4 Merge SBOMs
@@ -50,6 +50,6 @@ if (-Not (Test-Path $cycloneDxCliToolPath)) {
 }
 
 # 4.b merge both SBOMs into a final one
-$nugetBomPath = Join-Path $tempPath "nuget.bom.xml"
+$nugetBomPath = Join-Path $tempPath "nuget.bom.json"
 $finalBomPath = Join-Path $PSScriptRoot ".." "_BuildResult-unsigned" "bom.json"
 & "${cycloneDxCliToolPath}" merge --input-files "${npmBomPath}" "${nugetBomPath}" --output-format "json" --output-file "${finalBomPath}" --group "com.SignPath.demos" --name "SignPath Demo Application" --version "1.0.0"
